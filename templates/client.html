@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Клиент — Кинотеатр</title>
+</head>
+<body>
+    <h1>Афиша</h1>
+    <button onclick="logout()">Выйти</button>
+
+    <h2>Поиск фильмов</h2>
+    <form id="filterForm">
+        Название: <input type="text" id="f_title">
+        Жанр: <select id="f_genre"></select>
+        Возраст до: <input type="number" id="f_age" min="0" max="21">
+        <button type="submit">Найти</button>
+    </form>
+
+    <h2>Фильмы</h2>
+    <table border="1" id="movies"></table>
+
+    <h2>Сеансы</h2>
+    <div style="margin-bottom: 10px;">
+        Фильтр по дате: <input type="date" id="s_date_filter" onchange="loadSessionsByFilter()">
+        <button type="button" onclick="selectedMovieId=null; document.getElementById('s_date_filter').value=''; loadSessionsByFilter()">Показать все сеансы</button>
+    </div>
+    <table border="1" id="sessions"></table>
+
+    <h2>Выбор мест</h2>
+    <p id="selectedSession"></p>
+    <div id="seats"></div>
+    <br>
+    <button onclick="book()">Забронировать</button>
+
+    <h2>Мои заказы</h2>
+    <table border="1" id="myOrders"></table>
+
+    <script src="/static/client.js"></script>
+</body>
+</html>

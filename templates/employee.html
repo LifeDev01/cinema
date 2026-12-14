@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Сотрудник</title></head>
+<body>
+<h1>Панель сотрудника</h1>
+<p><button onclick="logout()">Выйти</button></p>
+
+<h2>Расписание</h2>
+<table border="1" id="sessions">
+    <tr><th>ID</th><th>Фильм</th><th>Зал</th><th>Дата</th><th>Время</th><th>Цена</th></tr>
+</table>
+
+<h2>Продажа билетов (Касса)</h2>
+<form id="sellForm">
+    <p>Выберите сеанс: <select id="sell_session" onchange="loadSeatsForSale()" required></select></p>
+    <p>ID клиента (если пусто — продажа "гостю"): <input type="number" id="sell_client"></p>
+
+    <p><b>Выберите свободные места (нажмите на кнопки):</b></p>
+    <div id="sell_seats_area" style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+        <p>Сначала выберите сеанс...</p>
+    </div>
+
+    <p><button type="submit">Продать и Оплатить</button></p>
+</form>
+
+<h2>Заказы</h2>
+<table border="1" id="orders">
+    <tr><th>ID</th><th>Клиент</th><th>Фильм</th><th>Дата</th><th>Время</th><th>Места</th><th>Сумма</th><th>Статус</th><th>Действие</th></tr>
+</table>
+
+<script src="/static/employee.js"></script>
+</body>
+</html>

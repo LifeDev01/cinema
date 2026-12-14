@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Админ</title></head>
+<body>
+<h1>Панель администратора</h1>
+<p><button onclick="logout()">Выйти</button></p>
+
+<h2>Жанры</h2>
+<table border="1" id="genres"><tr><th>ID</th><th>Название</th></tr></table>
+<form id="genreForm">
+    <p>Название жанра: <input id="g_name" required></p>
+    <p><button type="submit">Добавить</button></p>
+</form>
+
+<h2>Фильмы</h2>
+<table border="1" id="movies">
+    <tr><th>ID</th><th>Название</th><th>Жанр</th><th>Длит.</th><th>Возраст</th><th>Дата выхода</th><th>Доступен</th></tr>
+</table>
+<form id="movieForm">
+    <p>Название: <input id="m_title" required></p>
+    <p>Жанр: <select id="m_genre"></select></p>
+    <p>Длительность (мин): <input type="number" id="m_dur" required></p>
+    <p>Возраст: <input type="number" id="m_age" required></p>
+    <p>Дата выхода: <input type="date" id="m_date" required></p>
+    <p>Описание: <input id="m_desc"></p>
+    <p><button type="submit">Добавить фильм</button></p>
+</form>
+
+<h2>Залы</h2>
+<table border="1" id="halls">
+    <tr><th>ID</th><th>Название</th><th>Рядов</th><th>Мест в ряду</th></tr>
+</table>
+<form id="hallForm">
+    <p>Название: <input id="h_name" required></p>
+    <p>Рядов: <input type="number" id="h_rows" required></p>
+    <p>Мест в ряду: <input type="number" id="h_seats" required></p>
+    <p><button type="submit">Добавить зал</button></p>
+</form>
+
+<h2>Сеансы</h2>
+<table border="1" id="sessions">
+    <tr><th>ID</th><th>Фильм</th><th>Зал</th><th>Дата</th><th>Время</th><th>Цена</th></tr>
+</table>
+<form id="sessionForm">
+    <p>Фильм: <select id="s_movie"></select></p>
+    <p>Зал: <select id="s_hall"></select></p>
+    <p>Дата: <input type="date" id="s_date" required></p>
+    <p>Начало (ЧЧ:ММ): <input type="time" id="s_start" required></p>
+    <p>Цена: <input type="number" step="0.01" id="s_price" required></p>
+    <p><button type="submit">Создать сеанс</button></p>
+</form>
+
+<h2>Сотрудники</h2>
+<table border="1" id="employees">
+    <tr><th>ID</th><th>ФИО</th><th>Логин</th></tr>
+</table>
+<form id="employeeForm">
+    <p>Логин: <input id="e_login" required></p>
+    <p>Пароль: <input id="e_password" required></p>
+    <p>ФИО: <input id="e_name" required></p>
+    <p>Телефон: <input id="e_phone"></p>
+    <p>Email: <input id="e_email"></p>
+    <p><button type="submit">Добавить сотрудника</button></p>
+</form>
+
+<h2>Клиенты</h2>
+<table border="1" id="clients">
+    <tr><th>ID</th><th>ФИО</th><th>Логин</th><th>Телефон</th><th>Email</th></tr>
+</table>
+
+<h2>Заказы</h2>
+<table border="1" id="orders">
+    <tr><th>ID</th><th>Клиент</th><th>Фильм</th><th>Дата</th><th>Места</th><th>Сумма</th><th>Статус</th></tr>
+</table>
+
+<script src="/static/admin.js"></script>
+</body>
+</html>
